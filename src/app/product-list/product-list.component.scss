@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  padding: 2rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  margin: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+h2 {
+  color: oklch(25% 0.05 160);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.product-item {
+  padding: 1rem;
+  border-bottom: 1px solid oklch(90% 0.02 160);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+
+  h3 {
+    margin: 0;
+    color: oklch(64% 0.17 160);
+    font-size: 1.1rem;
+  }
+
+  .price {
+    font-weight: 700;
+    color: oklch(40% 0.15 160);
+  }
+
+  p {
+    color: oklch(70% 0.02 160);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+}

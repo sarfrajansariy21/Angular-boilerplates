@@ -1,0 +1,100 @@
+<div class="admin-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">A</div>
+        <span>AdminCore</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (item of navItems; track item.label) {
+        <a class="nav-item" [class.active]="item.active" (click)="navigateTo(item.route)">
+          <span class="icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="onLogout()">
+        <span class="icon">logout</span>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="top-header">
+      <div class="header-left">
+        <h1>Dashboard Overview</h1>
+        <p>Welcome back, Admin!</p>
+      </div>
+      <div class="header-right">
+        <div class="search-bar">
+          <span class="icon">search</span>
+          <input type="text" placeholder="Search anything...">
+        </div>
+        <div class="user-profile">
+          <div class="avatar">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <section class="stats-grid">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">{{ stat.label }}</span>
+            <div class="stat-icon-wrapper">{{ stat.icon }}</div>
+          </div>
+          <div class="stat-body">
+            <h2 class="stat-value">{{ stat.value }}</h2>
+            <span class="stat-change" [class.negative]="stat.change.startsWith('-')">
+              {{ stat.change }}
+              <span class="change-label">vs last month</span>
+            </span>
+          </div>
+        </div>
+      }
+    </section>
+
+    <!-- Content Area -->
+    <div class="content-grid">
+      <section class="activity-card">
+        <div class="section-header">
+          <h2>Recent Activity</h2>
+          <button class="view-all">View All</button>
+        </div>
+        <div class="activity-list">
+          @for (item of recentActivity; track item.user + item.time) {
+            <div class="activity-item">
+              <div class="activity-info">
+                <span class="user-name">{{ item.user }}</span>
+                <span class="action-text">{{ item.action }}</span>
+              </div>
+              <div class="activity-meta">
+                <span class="time-text">{{ item.time }}</span>
+                <span class="status-badge" [class]="item.status">{{ item.status }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="quick-actions">
+        <div class="section-header">
+          <h2>Quick Actions</h2>
+        </div>
+        <div class="actions-grid">
+          <button class="action-btn">Add Product</button>
+          <button class="action-btn outline">Invite User</button>
+          <button class="action-btn outline">System Check</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
